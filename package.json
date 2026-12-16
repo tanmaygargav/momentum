@@ -1,0 +1,17 @@
+{
+  "name": "momentum",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A visual fitness journal for a personal sporting journey.",
+  "scripts": {
+    "check:syntax": "node --check prototype/app.js && node --check prototype/enhancements.js && node --check src/domain/activity.js",
+    "test:domain": "node scripts/test_activity.mjs",
+    "scan:secrets": "python3 scripts/scan_secrets.py .",
+    "verify": "npm run check:syntax && npm run test:domain && npm run scan:secrets"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+
