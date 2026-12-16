@@ -33,5 +33,5 @@ All records shown at this stage are sample data. No Strava account, credentials,
 4. Add a permitted Strava connection and refresh flow.
 5. Preserve file imports as a recovery path when connected access is unavailable.
 
-The first import slice is now available in `src/domain/csv-import.js`. It accepts Strava-style CSV columns, maps common Strava sport names, reports bad rows without aborting the whole file, enforces a 10 MB input limit, and merges by `source:sourceActivityId`.
+The first import slice is now available in `src/domain/csv-import.js`. It accepts the standard Strava bulk export columns, maps common Strava sport names, supports quoted fields with embedded line breaks, reports bad rows without aborting the whole file, enforces a 10 MB input limit, and merges by `source:sourceActivityId`. Local exports such as `activities.csv` are ignored by Git automatically.
 
