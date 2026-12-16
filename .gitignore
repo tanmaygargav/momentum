@@ -4,4 +4,6 @@
 !.env.example
 node_modules/
 .vercel/
+dist/
+activities.csv
 
