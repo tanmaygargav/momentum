@@ -35,3 +35,5 @@ All records shown at this stage are sample data. No Strava account, credentials,
 
 The first import slice is now available in `src/domain/csv-import.js`. It accepts the standard Strava bulk export columns, maps common Strava sport names, supports quoted fields with embedded line breaks, reports bad rows without aborting the whole file, enforces a 10 MB input limit, and merges by `source:sourceActivityId`. Local exports such as `activities.csv` are ignored by Git automatically.
 
+The prototype now includes a session-only admin sign-in and an authenticated CSV import request. The browser uses the publishable Supabase key and RLS; the service-role key is not used in client code.
+
