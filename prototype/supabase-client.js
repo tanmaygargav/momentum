@@ -36,6 +36,14 @@ window.momentumSupabase = {
     if (!response.ok) return { ok: false, message: `Supabase returned HTTP ${response.status}. Check Data API exposure and RLS.` };
     return { ok: true, message: 'Supabase is reachable and the activities endpoint is protected by its policies.' };
   },
+  async getPublicActivities() {
+    const values = config();
+    if (!values.supabaseUrl || !values.supabaseAnonKey) return [];
+    const query = 'select=id,sport,title,started_at,distance_meters,moving_time_seconds,elevation_gain_meters&visibility=eq.public&order=started_at.desc&limit=500';
+    const response = await fetch(`${values.supabaseUrl}/rest/v1/activities?${query}`, { headers: headers() });
+    if (!response.ok) throw new Error(`Supabase returned HTTP ${response.status}`);
+    return response.json();
+  },
   async importActivities(activities, filename, summary) {
     const current = session();
     if (!current?.access_token || !current.user?.id) throw new Error('Sign in as admin before importing activities.');
