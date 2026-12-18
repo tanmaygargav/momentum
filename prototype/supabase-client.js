@@ -64,4 +64,11 @@ window.momentumSupabase = {
     await request('/rest/v1/import_batches', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ owner_id: current.user.id, source: 'strava-csv', filename: safeFilename, total_rows: summary.totalRows, added_rows: summary.added, updated_rows: summary.updated, rejected_rows: summary.errors.length }) }, current.access_token);
     return { count: payload.length };
   },
+  async setOwnedVisibility(visibility) {
+    const current = session();
+    if (!current?.access_token || !current.user?.id) throw new Error('Sign in as admin before changing visibility.');
+    const safeVisibility = visibility === 'public' ? 'public' : 'private';
+    await request(`/rest/v1/activities?owner_id=eq.${encodeURIComponent(current.user.id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ visibility: safeVisibility }) }, current.access_token);
+    return safeVisibility;
+  },
 };
